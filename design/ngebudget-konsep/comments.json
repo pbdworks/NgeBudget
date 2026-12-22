@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "nextNumber": 30,
+  "comments": [
+    {
+      "id": "c-757c37cbfa0a",
+      "number": 1,
+      "body": "Area ini harusnya di atas pengeluaran dan di bawah card Masuk dan Keluar. Lalu tidak perlu ada sub nya di bawah",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "quick-access",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "3 Perlu Dicek notifikasi DANA, BCA Kantong Saldo Rp22.250.000 2 Tagihan 2 jatuh tempo Cash Tunai manual",
+        "html": "<div class=\"qa-grid\" data-dc-id=\"quick-access\">\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M17 2.1 21 6l-4 3.9\"></path><path d=\"M7 21.9 3 18l4-3.9\"></path><path d=\"M21 6H8.5a4.5 4.5 0 0 0-4.4 4L4 14\"></path><path d=\"M3 18h12.5a4.5 4.5 0 0 0 4.4-4l.1-4\"></path></svg><span class=\"appbadge num\">3</span></span><span class=\"lbl\">Perlu Dicek<span>notifikasi DANA, BCA</span></span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M21 12V7H5a2 2 0 0 1 0-4h14v4\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h16v-5\"></path><path d=\"M18 12a2 2 0 0 0 0 4h4v-4Z\"></path></svg></span><span class=\"lbl\">Kantong<span>Saldo Rp22.250.000</span></span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"></rect><path d=\"M2.5 10h19M6 15h4\"></path></svg><span class=\"appbadge num\">2</span></span><span class=\"lbl\">Tagihan<span>2 jatuh tempo</span></span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"></path><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\">",
+        "rect": {
+          "x": 20,
+          "y": 331.69793701171875,
+          "width": 350,
+          "height": 110.94792175292969
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797848289062,
+      "sentAt": 1797848304865,
+      "resolvedAt": 1797848381837,
+      "resolution": "Quick access dipindah ke bawah Masuk/Keluar dan di atas Pengeluaran, sub-label di bawah tiap ikon dihapus."
+    },
+    {
+      "id": "c-509556acac1c",
+      "number": 2,
+      "body": "Tanda + nya kurang di tengah",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "fab",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "+",
+        "html": "<button class=\"fab\" data-dc-id=\"fab\" aria-label=\"Catat\">+</button>",
+        "rect": {
+          "x": 168,
+          "y": 772,
+          "width": 54,
+          "height": 54
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797848302502,
+      "sentAt": 1797848304865,
+      "resolvedAt": 1797848381837,
+      "resolution": "Tanda + FAB diganti ikon SVG plus dengan flex centering agar benar-benar di tengah tombol."
+    },
+    {
+      "id": "c-91b029529ac7",
+      "number": 3,
+      "body": "Ini di hapus saja",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "inbox-strip",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Perlu Diceknotifikasi DANA, BCA 3 ›",
+        "html": "<div class=\"card inboxstrip\" data-dc-id=\"inbox-strip\">\n      <svg class=\"ic\" viewBox=\"0 0 24 24\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>\n      <div class=\"t\">Perlu Dicek<span>notifikasi DANA, BCA</span></div>\n      <span class=\"cnt num\">3</span><span class=\"chev\">›</span>\n    </div>",
+        "rect": {
+          "x": 20,
+          "y": 321.03125,
+          "width": 350,
+          "height": 60
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797853889970,
+      "sentAt": 1797854022352,
+      "resolvedAt": 1797854206646,
+      "resolution": "Strip Perlu Dicek dihapus dari V1 beserta CSS-nya; aksesnya tetap lewat quick access."
+    },
+    {
+      "id": "c-31829d743ee7",
+      "number": 4,
+      "body": "Menunya itu Beranda, Kantong, Jurnal, dan Profile (Untuk Settings)\nTombol + di tengah tetap",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "bottom-nav",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "Beranda Kantong Hutang Jurnal",
+        "html": "<nav class=\"bottomnav\" data-dc-id=\"bottom-nav\">\n    <button class=\"tab on\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\" fill=\"currentColor\" stroke=\"none\"></path></svg>Beranda</button>\n    <button class=\"tab\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M21 12V7H5a2 2 0 0 1 0-4h14v4\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h16v-5\"></path><path d=\"M18 12a2 2 0 0 0 0 4h4v-4Z\"></path></svg>Kantong</button>\n    <div class=\"fabslot\"><button class=\"fab\" data-dc-id=\"fab\" aria-label=\"Catat\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"></path></svg></button></div>\n    <button class=\"tab\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"></rect><path d=\"M2.5 10h19M6 15h4\"></path></svg>Hutang</button>\n    <button class=\"tab\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 4h11l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1-1-1z\"></path><path d=\"M8 9h8M8 13h8M8 17h5\"></path></svg>Jurnal</button>\n  </nav>",
+        "rect": {
+          "x": 0,
+          "y": 777.6666870117188,
+          "width": 390,
+          "height": 66.33333587646484
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797853917384,
+      "sentAt": 1797854022352,
+      "resolvedAt": 1797854206646,
+      "resolution": "Bottom nav kini Beranda, Kantong, tombol + di tengah, Jurnal, Profil — tab Hutang diganti Profil."
+    },
+    {
+      "id": "c-9409c64856f3",
+      "number": 5,
+      "body": "Perbaiki layoutnya agar tidak bisa di scroll kanan dan kiri. Lalu scroll barnya di hidden",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "phone-v1",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "09:41 Beranda Rizky · Rabu, 21 Des 3 Net Worth Rp24.050.000 +Rp1.850.000 · bulan lalu Aset Rp33.250.000 Hutang Rp9.200.000 Perlu Diceknotifikasi DANA, BCA 3 › Masuk · Des Rp10.250.000 Keluar · Des Rp6",
+        "html": "<div class=\"phone\" data-dc-id=\"phone-v1\">\n  <!-- liquid glass stage -->\n  <div class=\"stage\" data-dc-id=\"stage-bg\" aria-hidden=\"true\">\n    <div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div>\n  </div>\n\n  <div class=\"statusbar\" data-dc-id=\"statusbar\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div>\n\n  <header class=\"appbar\" data-dc-id=\"appbar\">\n    <div class=\"t\"><h1>Beranda</h1><p>Rizky · Rabu, 21 Des</p></div>\n    <button class=\"iconbtn\" data-dc-id=\"bell-btn\" aria-label=\"Pengingat\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z\"></path><path d=\"M10 20a2.2 2.2 0 0 0 4 0\"></path></svg><span class=\"bdg\">3</span></button>\n  </header>\n\n  <main class=\"content\">\n    <section class=\"nwcard\" data-dc-id=\"networth-card\">\n      <div class=\"nw-top\">\n        <div class=\"nw-label\">Net Worth</div>\n        <button class=\"eye\" id=\"eyeBtn\" data-dc-id=\"eye-toggle\" aria-label=\"Sembunyikan saldo\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797854017176,
+      "sentAt": 1797854022352,
+      "resolvedAt": 1797854206646,
+      "resolution": "Layout dikunci tanpa scroll horizontal (overflow-x hidden di html/body/.phone/.content) dan scrollbar dihidden di semua elemen."
+    },
+    {
+      "id": "c-9623a86aacf2",
+      "number": 6,
+      "body": "Cash di ubah menjadi Hutang, karena Tagihan Dan Hutang itu berbeda. Kalau tagihan itu seperti PLN, Subscription, Dll",
+      "anchor": {
+        "artboardId": "v1-figma",
+        "dcId": "quick-access",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "3 Perlu Dicek Kantong 2 Tagihan Cash",
+        "html": "<div class=\"qa-grid\" data-dc-id=\"quick-access\">\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M17 2.1 21 6l-4 3.9\"></path><path d=\"M7 21.9 3 18l4-3.9\"></path><path d=\"M21 6H8.5a4.5 4.5 0 0 0-4.4 4L4 14\"></path><path d=\"M3 18h12.5a4.5 4.5 0 0 0 4.4-4l.1-4\"></path></svg><span class=\"appbadge num\">3</span></span><span class=\"lbl\">Perlu Dicek</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M21 12V7H5a2 2 0 0 1 0-4h14v4\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h16v-5\"></path><path d=\"M18 12a2 2 0 0 0 0 4h4v-4Z\"></path></svg></span><span class=\"lbl\">Kantong</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"></rect><path d=\"M2.5 10h19M6 15h4\"></path></svg><span class=\"appbadge num\">2</span></span><span class=\"lbl\">Tagihan</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"></path><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"></path><path d=\"M6 2v2M10 2v2M14 2v2\"></path></svg></span><span class=\"lbl\">Cash</span></b",
+        "rect": {
+          "x": 20,
+          "y": 420.69793701171875,
+          "width": 350,
+          "height": 83.94792175292969
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797854223740,
+      "sentAt": 1797854285384,
+      "resolvedAt": 1797854374017,
+      "resolution": "Ikon Cash diganti Hutang (kartu), dan ikon Tagihan diganti receipt agar Tagihan = PLN/subscription berbeda dari Hutang."
+    },
+    {
+      "id": "c-e84e0f67a1b0",
+      "number": 7,
+      "body": "Ini coba di pindahkan ke dalam card networth deh mengganti aset dan hutang",
+      "anchor": {
+        "artboardId": "beranda",
+        "dcId": "income-expense",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Masuk · Des Rp10.250.000 Keluar · Des Rp6.940.000",
+        "html": "<div class=\"ie-row\" data-dc-id=\"income-expense\">\n      <div class=\"card ie\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg> Masuk · Des</div><div class=\"v num amt\">Rp10.250.000</div></div>\n      <div class=\"card ie\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg> Keluar · Des</div><div class=\"v num amt\">Rp6.940.000</div></div>\n    </div>",
+        "rect": {
+          "x": 20,
+          "y": 329.69793701171875,
+          "width": 350,
+          "height": 75
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855211402,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Baris Masuk/Keluar terpisah dihapus; isinya kini jadi footer di dalam kartu Saldo (data-dc-id income-expense dipindah ke footer kartu)."
+    },
+    {
+      "id": "c-b5d8bb14d963",
+      "number": 8,
+      "body": "Aset dan Hutang ganti dengan Masuk dan Keluarnya uang. Lalu net worth itu ganti jadi Saldo",
+      "anchor": {
+        "artboardId": "beranda",
+        "dcId": "networth-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1)",
+        "tag": "section",
+        "text": "Net Worth Rp24.050.000 +Rp1.850.000 · bulan lalu Aset Rp33.250.000 Hutang Rp9.200.000",
+        "html": "<section class=\"nwcard\" data-dc-id=\"networth-card\">\n      <div class=\"nw-top\">\n        <div class=\"nw-label\">Net Worth</div>\n        <button class=\"eye\" id=\"eyeBtn\" data-dc-id=\"eye-toggle\" aria-label=\"Sembunyikan saldo\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg></button>\n      </div>\n      <div class=\"nw-amount num amt\">Rp24.050.000</div>\n      <div class=\"nw-delta num\"><b>+Rp1.850.000</b> · bulan lalu</div>\n      <div class=\"nw-foot\">\n        <div class=\"c\"><div class=\"k\">Aset</div><div class=\"v num amt\">Rp33.250.000</div></div>\n        <div class=\"c\"><div class=\"k\">Hutang</div><div class=\"v num amt\">Rp9.200.000</div></div>\n      </div>\n    </section>",
+        "rect": {
+          "x": 20,
+          "y": 104,
+          "width": 350,
+          "height": 213.6979217529297
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855228831,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Label Net Worth diganti Saldo, dan footer Aset/Hutang diganti Masuk · Des Rp10.250.000 / Keluar · Des Rp6.940.000."
+    },
+    {
+      "id": "c-3cf9483c7c25",
+      "number": 9,
+      "body": "Sepertinya aku ingin jurnal ini menjadi mutasi per bulan itu, di tampilkan menjadi card. Lalu saat di klik akan muncul detail mutasi, pengeluaran, pemasukan dari bulan tersebut",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "phone-jurnal",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "09:41 Jurnal 1 entri per hari · Rabu, 21 Des 1 Hari ini — belum ditulis Tenang Boros Beruntung #kerja #makan #lembur Tautan transaksi Kopi Kenangan · −Rp28.000 Ganti Simpan Jurnal Hari Ini Desember 12",
+        "html": "<div class=\"phone\" data-dc-id=\"phone-jurnal\">\n  <div class=\"stage\" data-dc-id=\"stage-bg\" aria-hidden=\"true\">\n    <div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div>\n  </div>\n\n  <div class=\"statusbar\" data-dc-id=\"statusbar\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div>\n\n  <header class=\"appbar\" data-dc-id=\"appbar\">\n    <div class=\"t\"><h1>Jurnal</h1><p>1 entri per hari · Rabu, 21 Des</p></div>\n    <button class=\"iconbtn\" data-dc-id=\"bell-btn\" aria-label=\"Pengingat\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z\"></path><path d=\"M10 20a2.2 2.2 0 0 0 4 0\"></path></svg><span class=\"bdg\">1</span></button>\n  </header>\n\n  <main class=\"content\">\n    <section class=\"card today\" data-dc-id=\"today-entry\">\n      <div class=\"k\">Hari ini — belum ditulis</div>\n      <textarea id=\"entryText\" data-dc-id=\"entry-text\" placeholder=\"Cerita pengeluaran hari ini…\">&nbsp;</textarea>\n\n      <div class=\"moodrow\" data-dc-id=\"mood-picker\" aria-label=\"Pilih mood\">\n        <button class=",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855271534,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Jurnal dirombak jadi mutasi per bulan berbentuk kartu (Des/Nov/Okt dengan pemasukan, pengeluaran, bersih); klik kartu membuka detail transaksi terbesar + catatan jurnal bulan itu."
+    },
+    {
+      "id": "c-ad94df579783",
+      "number": 10,
+      "body": "Ini paddingnya ga sama dengan card yang lain",
+      "anchor": {
+        "artboardId": "profil",
+        "dcId": "backup-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2)",
+        "tag": "section",
+        "text": "Backup terenkripsi 1 file (.ngebudget) · kata sandi milikmu sendiri 3 hari lagi Buat backup sekarang Simpan ke folder pilihanmu (SAF) › Pulihkan dari backup Satu-satunya jalur restore › Export CSV Han",
+        "html": "<section class=\"card\" data-dc-id=\"backup-card\" style=\"padding-top:5px;padding-bottom:7px\">\n      <div class=\"bk\">\n        <span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3v10\"></path><path d=\"m7.5 8.5 4.5 4.5 4.5-4.5\"></path><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2\"></path></svg></span>\n        <div class=\"t\"><div class=\"t1\">Backup terenkripsi</div><div class=\"t2\">1 file (.ngebudget) · kata sandi milikmu sendiri</div></div>\n        <span class=\"pill warn\">3 hari lagi</span>\n      </div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3v10\"></path><path d=\"m7.5 8.5 4.5 4.5 4.5-4.5\"></path><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2\"></path></svg></span><div class=\"t\"><div class=\"t1\">Buat backup sekarang</div><div class=\"t2\">Simpan ke folder pilihanmu (SAF)</div></div><span class=\"chev\">›</span></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 21V11\"></path><path d=\"m7.5 15.5 4.5-4.5 4.5 4.5\"></path><path d=\"M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2\"></path></svg></span><div class=\"t\"><div class=\"t1\">Pulihkan dari backup</div><div class=\"t2\">Satu-satunya ",
+        "rect": {
+          "x": 20,
+          "y": 266,
+          "width": 350,
+          "height": 256.125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855286083,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Override padding di kartu Backup dihapus — kini 18px standar .card, sama dengan kartu Keamanan dan Pengaturan."
+    },
+    {
+      "id": "c-c123a357c8c7",
+      "number": 11,
+      "body": "Ini harusnya full screen seperti app foto pada umumnya",
+      "anchor": {
+        "artboardId": "scan-struk",
+        "dcId": "camera-preview",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "INDOMARET Jl. Sudirman No. 88 · Jakarta Susu UHT 1L 18.500 Mie Instan x5 17.500 Kopi Sachet 12.000 Telur 10 butir 24.000 Sabun Mandi 9.500 TOTAL 81.500 21/12/2026 · 14:02 · TERIMA KASIH Struk terdetek",
+        "html": "<div class=\"preview\" data-dc-id=\"camera-preview\">\n    <div class=\"receipt\" aria-hidden=\"true\">\n      <div class=\"rhead\"><div class=\"n\">INDOMARET</div><div class=\"a num\">Jl. Sudirman No. 88 · Jakarta</div></div>\n      <div class=\"rl\"></div>\n      <div class=\"ritem num\"><span>Susu UHT 1L</span><span>18.500</span></div>\n      <div class=\"ritem num\"><span>Mie Instan x5</span><span>17.500</span></div>\n      <div class=\"ritem num\"><span>Kopi Sachet</span><span>12.000</span></div>\n      <div class=\"ritem num\"><span>Telur 10 butir</span><span>24.000</span></div>\n      <div class=\"ritem num\"><span>Sabun Mandi</span><span>9.500</span></div>\n      <div class=\"rl\"></div>\n      <div class=\"rtotal num\"><span>TOTAL</span><span>81.500</span></div>\n      <div class=\"rfoot num\">21/12/2026 · 14:02 · TERIMA KASIH</div>\n    </div>\n    <div class=\"frame\" aria-hidden=\"true\"></div>\n    <div class=\"corner tl\"></div><div class=\"corner tr\"></div><div class=\"corner bl\"></div><div class=\"corner br\"></div>\n    <div class=\"scanline\" aria-hidden=\"true\"></div>\n    <span class=\"detected\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"></path></svg>Struk terdeteksi</span>\n    <div class=\"hint\">Posisika",
+        "rect": {
+          "x": 20,
+          "y": 104,
+          "width": 350,
+          "height": 152.08334350585938
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855307336,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Preview kamera kini full-screen (inset:0) menutupi seluruh layar seperti app foto, dengan status/topbar dan kontrol melayang di atasnya."
+    },
+    {
+      "id": "c-32638de971f3",
+      "number": 12,
+      "body": "Ini muncul setelah scan berhasil",
+      "anchor": {
+        "artboardId": "scan-struk",
+        "dcId": "ocr-draft",
+        "path": "body > div:nth-of-type(1) > section:nth-of-type(1)",
+        "tag": "section",
+        "text": "Draf hasil scan Wajib dikoreksi Merchant INDOMARET Jl. Sudirman No. 88 Tanggal 21 Des 2026 · 14.02 Total bayar Rp81.500 Kantong DANA Kategori Belanja Rumah Tangga Foto struk dibuang setelah transaksi ",
+        "html": "<section class=\"draft\" data-dc-id=\"ocr-draft\">\n    <div class=\"hd\"><div class=\"t\">Draf hasil scan</div><span class=\"s\">Wajib dikoreksi</span></div>\n    <div class=\"frow\"><span class=\"k\">Merchant</span><span class=\"v\">INDOMARET<small>Jl. Sudirman No. 88</small></span></div>\n    <div class=\"frow\"><span class=\"k\">Tanggal</span><span class=\"v num\">21 Des 2026 · 14.02</span></div>\n    <div class=\"frow\"><span class=\"k\">Total bayar</span><span class=\"v num\" style=\"font-size:15px\">Rp81.500</span></div>\n    <div class=\"frow\"><span class=\"k\">Kantong</span><span class=\"v\">DANA</span></div>\n    <div class=\"frow\"><span class=\"k\">Kategori</span><span class=\"v\">Belanja Rumah Tangga</span></div>\n    <p class=\"note\">Foto struk dibuang setelah transaksi disimpan. Bila hasil tidak terbaca, teks mentah tetap bisa diedit — aplikasi tidak pernah menebak total.</p>\n    <div class=\"actions\">\n      <button class=\"btn-ghost\" data-dc-id=\"rescan-btn\">Ambil Ulang</button>\n      <button class=\"btn-primary\" data-dc-id=\"save-scan-btn\">Simpan Transaksi</button>\n    </div>\n  </section>",
+        "rect": {
+          "x": 20,
+          "y": 471.1458435058594,
+          "width": 350,
+          "height": 372.85418701171875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797855315139,
+      "sentAt": 1797855316984,
+      "resolvedAt": 1797855505394,
+      "resolution": "Draf OCR kini bottom sheet + scrim yang tersembunyi di awal dan muncul setelah shutter ditekan (scan berhasil); Ambil Ulang atau klik scrim untuk menutupnya."
+    },
+    {
+      "id": "c-3f5789df0e50",
+      "number": 13,
+      "body": "Lihat bagian atas, bafge di atas hilangkan, saat mode foto begini, bottom navnya hilang",
+      "anchor": {
+        "artboardId": "scan-struk",
+        "dcId": "camera-preview",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "INDOMARET Jl. Sudirman No. 88 · Jakarta Susu UHT 1L 18.500 Mie Instan x5 17.500 Kopi Sachet 12.000 Telur 10 butir 24.000 Sabun Mandi 9.500 TOTAL 81.500 21/12/2026 · 14:02 · TERIMA KASIH Struk terdetek",
+        "html": "<div class=\"preview\" data-dc-id=\"camera-preview\">\n    <div class=\"receipt\" aria-hidden=\"true\">\n      <div class=\"rhead\"><div class=\"n\">INDOMARET</div><div class=\"a num\">Jl. Sudirman No. 88 · Jakarta</div></div>\n      <div class=\"rl\"></div>\n      <div class=\"ritem num\"><span>Susu UHT 1L</span><span>18.500</span></div>\n      <div class=\"ritem num\"><span>Mie Instan x5</span><span>17.500</span></div>\n      <div class=\"ritem num\"><span>Kopi Sachet</span><span>12.000</span></div>\n      <div class=\"ritem num\"><span>Telur 10 butir</span><span>24.000</span></div>\n      <div class=\"ritem num\"><span>Sabun Mandi</span><span>9.500</span></div>\n      <div class=\"rl\"></div>\n      <div class=\"rtotal num\"><span>TOTAL</span><span>81.500</span></div>\n      <div class=\"rfoot num\">21/12/2026 · 14:02 · TERIMA KASIH</div>\n    </div>\n    <div class=\"frame\" aria-hidden=\"true\"></div>\n    <div class=\"corner tl\"></div><div class=\"corner tr\"></div><div class=\"corner bl\"></div><div class=\"corner br\"></div>\n    <div class=\"scanline\" aria-hidden=\"true\"></div>\n    <span class=\"detected\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"></path></svg>Struk terdeteksi</span>\n    <div class=\"hint\">Posisika",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858863706,
+      "sentAt": 1797861303537,
+      "resolvedAt": 1797861364205,
+      "resolution": "Badge “Struk terdeteksi” di atas preview dihapus beserta CSS-nya, dan bottom nav disembunyikan (hidden) karena layar ini mode foto full-screen — elemennya dipertahankan hidden agar komentar tetap menempel."
+    },
+    {
+      "id": "c-3742f05856ed",
+      "number": 14,
+      "body": "Ini kenapa textnya overlaping semua?",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-des",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Desember 2026 Berjalan Saldo awal Rp20.740.000 +Rp3.310.000 bersih bulan ini Pemasukan Rp10.250.000 Pengeluaran Rp6.940.000 PEMASUKAN TERBESAR Gaji PT Maju Bersama25 Nov · BCA +Rp8.500.000 Bonus proye",
+        "html": "<button class=\"card mcard open\" data-dc-id=\"month-des\" aria-expanded=\"true\">\n      <span class=\"top\">\n        <span class=\"mt\">\n          <span class=\"mo\">Desember 2026 <span class=\"cur\">Berjalan</span></span>\n          <span class=\"ms\">Saldo awal Rp20.740.000</span>\n        </span>\n        <span class=\"net\">\n          <span class=\"v pos num amt\">+Rp3.310.000</span>\n          <span class=\"s\">bersih bulan ini</span>\n        </span>\n        <span class=\"chevico\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"></path></svg></span>\n      </span>\n      <span class=\"ie-mini\">\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg>Pemasukan</span><span class=\"v in num amt\">Rp10.250.000</span></span>\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg>Pengeluaran</span><span class=\"v out num amt\">Rp6.940.000</span></span>\n      </span>\n      <span class=\"mdetail\">\n        <span class=\"dh\">Pemasukan terbesar</span>\n        <span class=\"tx\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"></rect><path d=\"M",
+        "rect": {
+          "x": 20,
+          "y": 106,
+          "width": 350,
+          "height": 623.0416870117188
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797862124573,
+      "sentAt": 1797862141251,
+      "resolvedAt": 1797862232147,
+      "resolution": "Kartu Desember dirombak: seluruh kartu dulunya satu <button> berisi span flex yang bertumpuk — kini section dengan header button sempit dan isi blok biasa, teks tidak overlap lagi."
+    },
+    {
+      "id": "c-abdc19831571",
+      "number": 15,
+      "body": "Ini juga overlaping dan tidak pas",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-nov",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "November 2026 Saldo awal Rp23.390.000 −Rp2.650.000 bersih bulan ini Pemasukan Rp12.400.000 Pengeluaran Rp15.050.000",
+        "html": "<button class=\"card mcard\" data-dc-id=\"month-nov\" aria-expanded=\"false\">\n      <span class=\"top\">\n        <span class=\"mt\">\n          <span class=\"mo\">November 2026</span>\n          <span class=\"ms\">Saldo awal Rp23.390.000</span>\n        </span>\n        <span class=\"net\">\n          <span class=\"v neg num amt\">−Rp2.650.000</span>\n          <span class=\"s\">bersih bulan ini</span>\n        </span>\n        <span class=\"chevico\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"></path></svg></span>\n      </span>\n      <span class=\"ie-mini\">\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg>Pemasukan</span><span class=\"v in num amt\">Rp12.400.000</span></span>\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg>Pengeluaran</span><span class=\"v out num amt\">Rp15.050.000</span></span>\n      </span>\n      <span class=\"mdetail\">\n        <span class=\"dh\">Pemasukan terbesar</span>\n        <span class=\"tx\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"></rect><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 ",
+        "rect": {
+          "x": 20,
+          "y": 371.04168701171875,
+          "width": 350,
+          "height": 177.33334350585938
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797862134456,
+      "sentAt": 1797862141251,
+      "resolvedAt": 1797862232147,
+      "resolution": "Kartu November diperbaiki dengan pola yang sama: judul, saldo awal, dan nilai bersih terpisah rapi, sel Pemasukan/Pengeluaran memakai blok div."
+    },
+    {
+      "id": "c-e52ef64ea0e2",
+      "number": 16,
+      "body": "Ini juga",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-okt",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > button:nth-of-type(3)",
+        "tag": "button",
+        "text": "Oktober 2026 Saldo awal Rp21.840.000 +Rp1.550.000 bersih bulan ini Pemasukan Rp9.800.000 Pengeluaran Rp8.250.000",
+        "html": "<button class=\"card mcard\" data-dc-id=\"month-okt\" aria-expanded=\"false\">\n      <span class=\"top\">\n        <span class=\"mt\">\n          <span class=\"mo\">Oktober 2026</span>\n          <span class=\"ms\">Saldo awal Rp21.840.000</span>\n        </span>\n        <span class=\"net\">\n          <span class=\"v pos num amt\">+Rp1.550.000</span>\n          <span class=\"s\">bersih bulan ini</span>\n        </span>\n        <span class=\"chevico\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"></path></svg></span>\n      </span>\n      <span class=\"ie-mini\">\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg>Pemasukan</span><span class=\"v in num amt\">Rp9.800.000</span></span>\n        <span class=\"cell\"><span class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg>Pengeluaran</span><span class=\"v out num amt\">Rp8.250.000</span></span>\n      </span>\n      <span class=\"mdetail\">\n        <span class=\"dh\">Pemasukan terbesar</span>\n        <span class=\"tx\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"></rect><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v1",
+        "rect": {
+          "x": 20,
+          "y": 560.375,
+          "width": 350,
+          "height": 177.33334350585938
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797862139424,
+      "sentAt": 1797862141251,
+      "resolvedAt": 1797862232147,
+      "resolution": "Kartu Oktober diperbaiki dengan pola yang sama (section + header button, isi blok div), tidak ada lagi teks yang menumpuk."
+    },
+    {
+      "id": "c-890a9275429b",
+      "number": 17,
+      "body": "Design Ulang.",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "phone-jurnal",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "09:41",
+        "html": "<div class=\"phone\" data-dc-id=\"phone-jurnal\">\n  <div class=\"stage\" data-dc-id=\"stage-bg\" aria-hidden=\"true\">\n    <div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div>\n  </div>\n\n  <div class=\"statusbar\" data-dc-id=\"statusbar\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div></div>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797862387938,
+      "sentAt": 1797862390201,
+      "resolvedAt": 1797862477111,
+      "resolution": "Jurnal didesain ulang total jadi konsep 1 entri per hari: ringkasan bulan Desember (saldo awal, bersih, masuk/keluar, konsistensi 18/21 hari) + kalender konsistensi Desember 2026 yang bisa diklik per tanggal + kartu entri harian (mood, catatan, tag, transaksi tertaut, status tersimpan) yang berganti sesuai tanggal dipilih; November & Oktober menjadi baris ringkas bulan sebelumnya. Semua data-dc-id dipertahankan."
+    },
+    {
+      "id": "c-9f9aa866c486",
+      "number": 18,
+      "body": "Ini loh kosong, di bawahnya baru ada page utamanya",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "phone-jurnal",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "09:41",
+        "html": "<div class=\"phone\" data-dc-id=\"phone-jurnal\">\n  <div class=\"stage\" data-dc-id=\"stage-bg\" aria-hidden=\"true\">\n    <div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div>\n  </div>\n\n  <div class=\"statusbar\" data-dc-id=\"statusbar\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div></div>",
+        "rect": {
+          "x": 0,
+          "y": -698.6666870117188,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863036920,
+      "sentAt": 1797863040486,
+      "resolvedAt": 1797863087833,
+      "resolution": "Ruang kosong di atas kartu utama Jurnal dihilangkan penyebabnya: tag statusbar yang tidak seimbang diperbaiki, padding bawah appbar dirapatkan (14→8px) agar kartu pertama langsung menempel di bawah header, dan highlight panggung atas diperkuat/didekatkan supaya bidang atas tidak terbaca kosong. Struktur dibuat identik dengan layar lain; semua data-dc-id dipertahankan."
+    },
+    {
+      "id": "c-497ec54138bd",
+      "number": 19,
+      "body": "Kosistensi juranal dan progress bar itu di hapus saja",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-des",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1)",
+        "tag": "section",
+        "text": "Desember 2026 Berjalan Saldo awal Rp20.740.000 +Rp3.310.000 bersih bulan ini Pemasukan Rp10.250.000 Pengeluaran Rp6.940.000 Konsistensi jurnal 18 dari 21 hari · 86% 3 hari bolong: 4, 9, 14 Des — tidak",
+        "html": "<section class=\"card\" data-dc-id=\"month-des\">\n      <div class=\"sumhead\">\n        <div style=\"flex:1;min-width:0\">\n          <div class=\"mo\">Desember 2026 <span class=\"curchip\">Berjalan</span></div>\n          <div class=\"msub\">Saldo awal <span class=\"num amt\">Rp20.740.000</span></div>\n        </div>\n        <div class=\"netr\">\n          <div class=\"v pos num amt\">+Rp3.310.000</div>\n          <div class=\"s\">bersih bulan ini</div>\n        </div>\n      </div>\n      <div class=\"statgrid\">\n        <div class=\"cell\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg>Pemasukan</div><span class=\"v in num amt\">Rp10.250.000</span></div>\n        <div class=\"cell\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg>Pengeluaran</div><span class=\"v num amt\">Rp6.940.000</span></div>\n      </div>\n      <div class=\"consm\">\n        <div class=\"row\"><span>Konsistensi jurnal</span><span><b>18 dari 21 hari</b> · 86%</span></div>\n        <div class=\"bar\"><i></i></div>\n        <div class=\"sumfoot num\">3 hari bolong: 4, 9, 14 Des — tidak apa-apa, lanjut lagi hari ini.</div>\n      </div>\n    </section>",
+        "rect": {
+          "x": 20,
+          "y": 98,
+          "width": 350,
+          "height": 242.05209350585938
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863478599,
+      "sentAt": 1797863558413,
+      "resolvedAt": 1797863614271,
+      "resolution": "Blok “Konsistensi jurnal 18 dari 21 hari” beserta progress bar dan catatan 3 hari bolong di kartu Desember dihapus penuh (markup + CSS-nya)."
+    },
+    {
+      "id": "c-0ea481555ed7",
+      "number": 20,
+      "body": "Samakan style cardnya sama yang desember, tulisan Bulan Sebelumnya itu di hapus",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-nov",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2)",
+        "tag": "section",
+        "text": "November 2026 Masuk Rp12.400.000 · Keluar Rp15.050.000 · Saldo awal Rp23.390.000 −Rp2.650.000 bersih · 24/30 hari",
+        "html": "<section class=\"card monthrow\" data-dc-id=\"month-nov\" style=\"margin-top:12px\">\n      <div class=\"mt2\">\n        <div class=\"mn\">November 2026</div>\n        <div class=\"ms2 num\">Masuk Rp12.400.000 · Keluar Rp15.050.000 · Saldo awal Rp23.390.000</div>\n      </div>\n      <div class=\"mv\">\n        <div class=\"v neg num amt\">−Rp2.650.000</div>\n        <div class=\"s\">bersih · 24/30 hari</div>\n      </div>\n      <span class=\"chevico\" style=\"transform:rotate(-90deg)\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"></path></svg></span>\n    </section>",
+        "rect": {
+          "x": 20,
+          "y": 392.71875,
+          "width": 350,
+          "height": 109.90625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863503688,
+      "sentAt": 1797863558413,
+      "resolvedAt": 1797863614271,
+      "resolution": "Kartu November (dan Oktober agar seragam) diubah ke gaya persis Desember: judul bulan + saldo awal di kiri, nilai bersih di kanan, sel Pemasukan/Pengeluaran di bawahnya; tulisan/header “Bulan sebelumnya” dihapus."
+    },
+    {
+      "id": "c-c99aa505571e",
+      "number": 21,
+      "body": "Tambahkan tombol \"Detail\" di tiap card di pojok kanan bawah, saat di klik, akan muncul page baru dengan mutasi lebih detail di bulan tersebut",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "phone-jurnal",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "09:41 Jurnal 1 entri per hari · Desember 2026 1 Desember 2026 Berjalan Saldo awal Rp20.740.000 +Rp3.310.000 bersih bulan ini Pemasukan Rp10.250.000 Pengeluaran Rp6.940.000 Konsistensi jurnal 18 dari 2",
+        "html": "<div class=\"phone\" data-dc-id=\"phone-jurnal\">\n  <div class=\"stage\" data-dc-id=\"stage-bg\" aria-hidden=\"true\">\n    <div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div>\n  </div>\n\n  <div class=\"statusbar\" data-dc-id=\"statusbar\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div>\n\n  <header class=\"appbar\" data-dc-id=\"appbar\">\n    <div class=\"t\"><h1>Jurnal</h1><p>1 entri per hari · Desember 2026</p></div>\n    <button class=\"iconbtn\" data-dc-id=\"bell-btn\" aria-label=\"Pengingat\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z\"></path><path d=\"M10 20a2.2 2.2 0 0 0 4 0\"></path></svg><span class=\"bdg\">1</span></button>\n  </header>\n\n  <main class=\"content\">\n    <section class=\"card\" data-dc-id=\"month-des\">\n      <div class=\"sumhead\">\n        <div style=\"flex:1;min-width:0\">\n          <div class=\"mo\">Desember 2026 <span class=\"curchip\">Berjalan</span></div>\n          <div class=\"msub\">Saldo awal <span class=\"num amt\">Rp20.740.000</span></div>\n        </div>\n        <div class=\"",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863555000,
+      "sentAt": 1797863558413,
+      "resolvedAt": 1797863614271,
+      "resolution": "Tombol “Detail →” ditambahkan di pojok kanan bawah tiap kartu bulan; klik membuka halaman mutasi detail bulan tersebut (hero bersih + saldo awal→akhir, daftar pemasukan & pengeluaran terbesar, catatan jurnal + tag, tombol kembali)."
+    },
+    {
+      "id": "c-80eda2686f45",
+      "number": 22,
+      "body": "Padding Topnya terlalu ini, tidak sama dengan card lain",
+      "anchor": {
+        "artboardId": "profil",
+        "dcId": "security-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(3)",
+        "tag": "section",
+        "text": "PIN aplikasi Database SQLCipher terenkripsi Aktif App Lock Kunci segera saat pindah aplikasi Biometric device Sidik jari / wajah untuk buka & reset PIN Aktif",
+        "html": "<section class=\"card\" data-dc-id=\"security-card\">\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"10\" rx=\"2\"></rect><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"></path></svg></span><div class=\"t\"><div class=\"t1\">PIN aplikasi</div><div class=\"t2\">Database SQLCipher terenkripsi</div></div><span class=\"val\">Aktif</span></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3.2\"></circle><path d=\"M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1\"></path></svg></span><div class=\"t\"><div class=\"t1\">App Lock</div><div class=\"t2\">Kunci segera saat pindah aplikasi</div></div><button class=\"tgl on\" data-dc-id=\"tgl-applock\" aria-label=\"App Lock aktif\"><i></i></button></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3z\"></path><path d=\"M5 21c.8-3.4 3.4-5 7-5s6.2 1.6 7 5\"></path></svg></span><div class=\"t\"><div class=\"t1\">Biometric device</div><div class=\"t2\">Sidik jari / wajah untuk buka &amp; reset PIN</div></div><span cl",
+        "rect": {
+          "x": 20,
+          "y": 233.45834350585938,
+          "width": 350,
+          "height": 235.33334350585938
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863597649,
+      "sentAt": 1797863693347,
+      "resolvedAt": 1797863802564,
+      "resolution": "Padding atas kartu Keamanan disamakan dengan kartu lain (18px): baris pertama .srow yang semula menambah 13px kini padding-top:0, totalnya 18px dari tepi kartu. Baris terakhir juga disamakan (padding-bottom:0)."
+    },
+    {
+      "id": "c-f78049dc4331",
+      "number": 23,
+      "body": "Padding Topnya terlalu ini, tidak sama dengan card lain",
+      "anchor": {
+        "artboardId": "profil",
+        "dcId": "settings-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(4)",
+        "tag": "section",
+        "text": "Bahasa Bahasa Indonesia · default ikut sistem › Mata uang dasar Net Worth & total laporan IDR Notifikasi Jatuh tempo · budget 75/90/100% · backup › Jurnal malam Pengingat 1 entri/hari",
+        "html": "<section class=\"card\" data-dc-id=\"settings-card\">\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z\"></path></svg></span><div class=\"t\"><div class=\"t1\">Bahasa</div><div class=\"t2\">Bahasa Indonesia · default ikut sistem</div></div><span class=\"chev\">›</span></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3a6 6 0 1 0 9 9\"></path><path d=\"M12 21a9 9 0 1 1 9-9\"></path><path d=\"M21 3v6h-6\"></path></svg></span><div class=\"t\"><div class=\"t1\">Mata uang dasar</div><div class=\"t2\">Net Worth &amp; total laporan</div></div><span class=\"val num\">IDR</span></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z\"></path><path d=\"M10 20a2.2 2.2 0 0 0 4 0\"></path></svg></span><div class=\"t\"><div class=\"t1\">Notifikasi</div><div class=\"t2\">Jatuh tempo · budget 75/90/100% · backup</div></div><span class=\"chev\">›</span></div>\n      <div class=\"srow\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0",
+        "rect": {
+          "x": 20,
+          "y": 521.4583740234375,
+          "width": 350,
+          "height": 302
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863599916,
+      "sentAt": 1797863693347,
+      "resolvedAt": 1797863802564,
+      "resolution": "Hal yang sama pada kartu Pengaturan: padding-top baris pertama .srow dihapus sehingga total atas kartu 18px standar, konsisten dengan kartu Backup."
+    },
+    {
+      "id": "c-0ea9be767e67",
+      "number": 24,
+      "body": "Di pojok kiri bawah setiap card ada begini\nTransaksi : {Jumlah Transaksi}",
+      "anchor": {
+        "artboardId": "jurnal",
+        "dcId": "month-des",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1)",
+        "tag": "section",
+        "text": "Desember 2026 Berjalan Saldo awal Rp20.740.000 +Rp3.310.000 bersih bulan ini Pemasukan Rp10.250.000 Pengeluaran Rp6.940.000 Detail",
+        "html": "<section class=\"card\" data-dc-id=\"month-des\">\n      <div class=\"sumhead\">\n        <div style=\"flex:1;min-width:0\">\n          <div class=\"mo\">Desember 2026 <span class=\"curchip\">Berjalan</span></div>\n          <div class=\"msub\">Saldo awal <span class=\"num amt\">Rp20.740.000</span></div>\n        </div>\n        <div class=\"netr\">\n          <div class=\"v pos num amt\">+Rp3.310.000</div>\n          <div class=\"s\">bersih bulan ini</div>\n        </div>\n      </div>\n      <div class=\"statgrid\">\n        <div class=\"cell\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"></path></svg>Pemasukan</div><span class=\"v in num amt\">Rp10.250.000</span></div>\n        <div class=\"cell\"><div class=\"k\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"></path></svg>Pengeluaran</div><span class=\"v num amt\">Rp6.940.000</span></div>\n      </div>\n      <div class=\"cardfoot\"><button class=\"detailbtn\" data-open-detail=\"month-des\">Detail <svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"></path><path d=\"m13 6 6 6-6 6\"></path></svg></button></div>\n    </section>",
+        "rect": {
+          "x": 20,
+          "y": 98,
+          "width": 350,
+          "height": 201.6354217529297
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863669416,
+      "sentAt": 1797863693347,
+      "resolvedAt": 1797863802564,
+      "resolution": "Di pojok kiri bawah tiap kartu bulan ditambahkan teks “Transaksi : N” (Desember 137, November 142, Oktober 128 transaksi) sejajar di seberang tombol Detail di kanan bawah."
+    },
+    {
+      "id": "c-1ea6ba342fda",
+      "number": 25,
+      "body": "Tambahkan jarak antara Quick Acces dengan Card saldo di atasnya",
+      "anchor": {
+        "artboardId": "beranda",
+        "dcId": "quick-access",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "3 Perlu Dicek Kantong 2 Tagihan Hutang",
+        "html": "<div class=\"qa-grid\" data-dc-id=\"quick-access\">\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M17 2.1 21 6l-4 3.9\"></path><path d=\"M7 21.9 3 18l4-3.9\"></path><path d=\"M21 6H8.5a4.5 4.5 0 0 0-4.4 4L4 14\"></path><path d=\"M3 18h12.5a4.5 4.5 0 0 0 4.4-4l.1-4\"></path></svg><span class=\"appbadge num\">3</span></span><span class=\"lbl\">Perlu Dicek</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M21 12V7H5a2 2 0 0 1 0-4h14v4\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h16v-5\"></path><path d=\"M18 12a2 2 0 0 0 0 4h4v-4Z\"></path></svg></span><span class=\"lbl\">Kantong</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 3h14v18l-2.3-1.4L14.4 21l-2.4-1.4L9.6 21l-2.3-1.4L5 21z\"></path><path d=\"M9 7h6M9 11h6\"></path></svg><span class=\"appbadge num\">2</span></span><span class=\"lbl\">Tagihan</span></button>\n      <button class=\"qa\"><span class=\"appic\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"></rect><path d=\"M2.5 10h19M6 15h4\"></path></svg></span><span class=\"lbl\">Hutang</span></button>\n    </div>",
+        "rect": {
+          "x": 20,
+          "y": 329.69793701171875,
+          "width": 350,
+          "height": 83.94792175292969
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863861424,
+      "sentAt": 1797863878900,
+      "resolvedAt": 1797863934138,
+      "resolution": "Jarak Quick Access dari kartu Saldo ditambah: margin-top .qa-grid 14px (var --card-gap) → 22px, sehingga ikon quick access tidak lagi menempel ke kartu Saldo."
+    },
+    {
+      "id": "c-bb6260d48445",
+      "number": 26,
+      "body": "Buat page Hutangnya",
+      "anchor": {
+        "artboardId": "kantong",
+        "dcId": "kantong-tabs",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Aset Hutang",
+        "html": "<div class=\"segtabs\" data-dc-id=\"kantong-tabs\" role=\"tablist\" aria-label=\"Jenis kantong\">\n      <button class=\"segtab on\" id=\"tabAset\" role=\"tab\" aria-selected=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M21 12V7H5a2 2 0 0 1 0-4h14v4\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h16v-5\"></path><path d=\"M18 12a2 2 0 0 0 0 4h4v-4Z\"></path></svg>Aset</button>\n      <button class=\"segtab\" id=\"tabHutang\" role=\"tab\" aria-selected=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"></rect><path d=\"M2.5 10h19M6 15h4\"></path></svg>Hutang</button>\n    </div>",
+        "rect": {
+          "x": 20,
+          "y": 106,
+          "width": 350,
+          "height": 39.333335876464844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797863876796,
+      "sentAt": 1797863878900,
+      "resolvedAt": 1797863934138,
+      "resolution": "Page Hutang dibuat utuh sebagai tab mandiri: kartu total sisa hutang, Kartu BCA + Cicilan HP 0% dengan progres bayar, seksi Pembayaran berikutnya (28 Des & 05 Jan), dan Sudah lunas; Goals dipindah masuk panel Aset agar tab Hutang tampil sebagai halaman penuh tanpa Goals ikut muncul."
+    },
+    {
+      "id": "c-5189ec36c29f",
+      "number": 27,
+      "body": "Ini hapus saja",
+      "anchor": {
+        "artboardId": "jurnal-detail",
+        "dcId": "detail-note-des",
+        "path": "#detail-month-des > div:nth-of-type(4) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "“Akhir bulan ini budget Hiburan sudah lewat 104% — besoknya dikencangkan saja.” Catatan jurnal terakhir · 20 Des · mood Boros",
+        "html": "<div class=\"dnote\" data-dc-id=\"detail-note-des\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 4h11l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1-1-1z\"></path><path d=\"M8 9h8M8 13h8M8 17h5\"></path></svg><div><span class=\"nt\">“Akhir bulan ini budget Hiburan sudah lewat 104% — besoknya dikencangkan saja.”</span><span class=\"nm2 num\">Catatan jurnal terakhir · 20 Des · mood Boros</span></div></div>",
+        "rect": {
+          "x": 20,
+          "y": 602.8125,
+          "width": 350,
+          "height": 88.58333587646484
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797873278626,
+      "sentAt": 1797873300313,
+      "resolvedAt": 1797873342098,
+      "resolution": "Catatan jurnal “Akhir bulan ini budget Hiburan sudah lewat 104%…” (detail-note-des) dihapus dari halaman Mutasi Desember."
+    },
+    {
+      "id": "c-cf9800ee388a",
+      "number": 28,
+      "body": "Ini hapus saja",
+      "anchor": {
+        "artboardId": "jurnal-detail",
+        "dcId": "detail-tags-des",
+        "path": "#detail-month-des > div:nth-of-type(4) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "#lembur #kopi",
+        "html": "<div class=\"tagrow\" data-dc-id=\"detail-tags-des\"><span class=\"tag\"><b>#lembur</b></span><span class=\"tag\"><b>#kopi</b></span></div>",
+        "rect": {
+          "x": 20,
+          "y": 703.3958740234375,
+          "width": 350,
+          "height": 25.42708396911621
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797873284997,
+      "sentAt": 1797873300313,
+      "resolvedAt": 1797873342098,
+      "resolution": "Baris tag #lembur #kopi (detail-tags-des) dihapus dari halaman Mutasi Desember."
+    },
+    {
+      "id": "c-7b96bf4e42e3",
+      "number": 29,
+      "body": "Tambahkan tombol Export ke PDF/Excel",
+      "anchor": {
+        "artboardId": "jurnal-detail",
+        "dcId": "detail-des",
+        "path": "#detail-month-des",
+        "tag": "div",
+        "text": "09:41 Mutasi Desember Transaksi yang tercatat bulan ini, dari terbesar ke terkecil BERSIH BULAN BERJALAN · DESEMBER 2026 +Rp3.310.000 Bersih bulan ini · Saldo awal Rp20.740.000 → saldo akhir Rp24.050.",
+        "html": "<div class=\"detailpage show\" id=\"detail-month-des\" data-dc-id=\"detail-des\" aria-hidden=\"false\">\n    <div class=\"stage\" aria-hidden=\"true\"><div class=\"hl a\"></div><div class=\"hl b\"></div><div class=\"hl c\"></div><div class=\"hl d\"></div></div>\n    <div class=\"statusbar\" data-dc-id=\"statusbar-des\"><span>09:41</span><span class=\"dots\"><span style=\"width:16px;height:4px\"></span><span style=\"width:16px;height:6px\"></span><span style=\"width:16px;height:8px\"></span></span></div>\n    <div class=\"dappbar\" data-dc-id=\"detail-appbar-des\">\n      <button class=\"backbtn\" data-close-detail=\"\" data-dc-id=\"detail-back-des\" aria-label=\"Kembali\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19 12H5\"></path><path d=\"m11 18-6-6 6-6\"></path></svg></button>\n      <div class=\"t\"><h1>Mutasi Desember</h1><p>Transaksi yang tercatat bulan ini, dari terbesar ke terkecil</p></div>\n    </div>\n    <div class=\"dcontent\">\n      <section class=\"card dhero\" data-dc-id=\"detail-hero-des\">\n        <div class=\"dk\">Bersih bulan berjalan · Desember 2026</div>\n        <div class=\"dv pos num amt\">+Rp3.310.000</div>\n        <div class=\"ds\">Bersih bulan ini · Saldo awal <span class=\"num amt\">Rp20.740.000</span> → saldo akhir <sp",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797873297077,
+      "sentAt": 1797873300313,
+      "resolvedAt": 1797873342098,
+      "resolution": "Tombol Export PDF & Export Excel ditambahkan di header halaman Mutasi (semua bulan) di kanan judul, dengan ikon dokumen/tabel."
+    }
+  ]
+}

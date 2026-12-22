@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NgeBudget — Scan Struk Saat Scan</title>
+<style>
+  :root{
+    --accent:#34D399;
+    --accent-dark:#0B3D2E;
+    --bg:#07080A;
+    --card:rgba(22,23,28,.78);
+    --card-solid:#12151A;
+    --ink:#F2F5F8;
+    --muted:#A1A7B3;
+    --faint:#787F8D;
+    --line:rgba(255,255,255,.09);
+    --track:rgba(255,255,255,.09);
+    --warn:#E5A93C;
+    --danger:#F87171;
+    --card-radius:20px;
+    --card-gap:14px;
+    --sheen:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 40%,transparent 66%),radial-gradient(130% 90% at 16% 0%,rgba(255,255,255,.06),transparent 58%);
+    --card-shadow:0 2px 6px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none}
+  *::-webkit-scrollbar{display:none;width:0;height:0}
+  html,body{height:100%;overflow-x:hidden;max-width:100%}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#000;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .phone{position:relative;width:390px;max-width:100vw;height:844px;margin:0 auto;background:#000;overflow:hidden}
+  .num{font-variant-numeric:tabular-nums}
+  .ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* preview kamera FULL SCREEN */
+  .preview{position:absolute;inset:0;z-index:0;background:linear-gradient(165deg,#171A20 0%,#101216 55%,#0C0E13 100%)}
+  .preview::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 0%,rgba(52,211,153,.14),transparent 55%),radial-gradient(100% 80% at 85% 100%,rgba(147,180,255,.10),transparent 55%)}
+  .receipt{position:absolute;left:50%;top:148px;transform:translateX(-50%) rotate(-1.2deg);width:212px;background:#EDEEF0;color:#2A2E35;border-radius:4px;padding:17px 15px 13px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .receipt .rhead{text-align:center}
+  .receipt .rhead .n{font-size:13px;font-weight:800;letter-spacing:.4px}
+  .receipt .rhead .a{font-size:10px;color:#7A8089;margin-top:2px}
+  .receipt .rl{border-top:1px dashed #C9CDD3;margin:11px 0}
+  .receipt .ritem{display:flex;justify-content:space-between;font-size:11px;color:#3E454F;line-height:1.75}
+  .receipt .rtotal{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-top:8px;color:#1E232B}
+  .receipt .rfoot{text-align:center;font-size:9.5px;color:#7A8089;margin-top:8px}
+  .frame{position:absolute;left:44px;right:44px;top:118px;height:330px;border:1.5px solid rgba(52,211,153,.85);border-radius:16px;pointer-events:none}
+  .corner{position:absolute;width:24px;height:24px;border:3px solid var(--accent);border-radius:5px;pointer-events:none}
+  .corner.tl{top:112px;left:38px;border-right:none;border-bottom:none}
+  .corner.tr{top:112px;right:38px;border-left:none;border-bottom:none}
+  .corner.bl{bottom:362px;left:38px;border-right:none;border-top:none}
+  .corner.br{bottom:362px;right:38px;border-left:none;border-top:none}
+  .scanline{position:absolute;left:64px;right:64px;top:236px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.9;box-shadow:0 0 14px rgba(52,211,153,.7);pointer-events:none}
+  .hint{position:absolute;left:0;right:0;top:462px;text-align:center;font-size:12.5px;color:rgba(242,245,248,.85);font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  /* chrome atas */
+  .statusbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 24px 4px;font-size:13px;font-weight:600}
+  .statusbar .dots{display:flex;gap:5px;align-items:center}
+  .statusbar .dots span{display:block;background:var(--ink);border-radius:2px}
+  .topbar{position:absolute;top:44px;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 20px 10px}
+  .topbar .t{flex:1}.topbar .t h1{font-size:19px;font-weight:800;letter-spacing:-.4px;text-shadow:0 1px 10px rgba(0,0,0,.6)}.topbar .t p{font-size:12px;color:rgba(242,245,248,.75);margin-top:1px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .iconbtn{width:42px;height:42px;border-radius:50%;background:rgba(10,11,14,.45);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex:none;cursor:pointer;color:var(--ink);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+  .iconbtn svg{width:19px;height:19px}
+  /* kontrol bawah (di atas kamera) */
+  .bottomctl{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:18px 20px 22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62) 45%)}
+  .segrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .seg{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(10,11,14,.5);color:rgba(242,245,248,.8);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .seg svg{width:15px;height:15px}
+  .seg.on{background:var(--accent);border-color:transparent;color:#06281C}
+  .capture{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
+  .mini{width:46px;height:46px;border-radius:14px;background:rgba(10,11,14,.5);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:rgba(242,245,248,.85);cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .mini svg{width:20px;height:20px}
+  .shutter{width:74px;height:74px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .shutter i{width:58px;height:58px;border-radius:50%;background:var(--accent);display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .caplabel{text-align:center;font-size:12px;color:rgba(242,245,248,.75);margin-top:14px;line-height:1.6;padding:0 12px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  /* draf OCR — bottom sheet, muncul setelah scan berhasil */
+  .scrim{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .draft{position:absolute;left:0;right:0;bottom:0;z-index:9;background-color:rgba(22,23,28,.94);background-image:var(--sheen);border-top:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -18px 48px rgba(0,0,0,.55);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);padding:12px 20px 26px;transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,.35,1);max-height:78%;overflow-y:auto;scrollbar-width:none}
+  .draft::-webkit-scrollbar{display:none}
+  .draft.show{transform:translateY(0)}
+  .grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 14px}
+  .draft .hd{display:flex;justify-content:space-between;align-items:center}
+  .draft .hd .t{font-size:15px;font-weight:800}
+  .draft .hd .s{font-size:11px;color:var(--accent);font-weight:700;border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:3px 9px}
+  .frow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .frow:last-of-type{border-bottom:none}
+  .frow .k{color:var(--muted)}
+  .frow .v{font-weight:700;text-align:right}
+  .frow .v small{display:block;font-size:11px;color:var(--faint);font-weight:600;margin-top:1px}
+  .draft .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+  .draft .actions{display:flex;gap:10px;margin-top:14px}
+  .btn-primary{flex:1;padding:13px 0;border-radius:14px;border:none;background:var(--accent);color:#06281C;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .btn-ghost{flex:1;padding:13px 0;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  /* nav */
+  .bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:20;background:rgba(12,13,16,.72);border-top:1px solid var(--line);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);display:flex;align-items:flex-end;padding:10px 14px 18px}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--faint);background:none;border:none;cursor:pointer;font-family:inherit}
+  .tab svg{width:22px;height:22px}
+  .tab.on{color:var(--ink)}
+  .fabslot{flex:1;display:flex;justify-content:center}
+  .fab{display:flex;align-items:center;justify-content:center;padding:0;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#06281C;border:1px solid rgba(255,255,255,.25);font-size:27px;font-weight:400;line-height:1;cursor:pointer;margin-top:-24px;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+  .fab svg{width:26px;height:26px}
+
+  /* QRIS: scan dari galeri (tanpa kamera) */
+  .qriswrap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 34px 170px;text-align:center}
+  .qriswrap .qrframe{width:196px;height:196px;border-radius:22px;border:1.5px dashed rgba(52,211,153,.75);display:flex;align-items:center;justify-content:center;background:rgba(52,211,153,.06)}
+  .qriswrap .qrframe svg{width:104px;height:104px;color:rgba(242,245,248,.92)}
+  .qriswrap .qt{font-size:16px;font-weight:800;margin-top:24px;line-height:1.35}
+  .qriswrap .qs{font-size:12.5px;color:rgba(242,245,248,.75);margin-top:8px;line-height:1.6}
+  .qriswrap .pillq{display:inline-flex;align-items:center;gap:7px;margin-top:18px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.10);color:var(--accent);font-size:12px;font-weight:700;border-radius:999px;padding:8px 14px}
+  .qriswrap .pillq svg{width:15px;height:15px}
+  /* scan terdeteksi: badge di dalam bingkai kamera */
+  .detected{position:absolute;left:50%;top:128px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(10,11,14,.72);border:1px solid rgba(52,211,153,.45);color:var(--accent);font-size:12px;font-weight:700;border-radius:999px;padding:8px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap}
+  .detected svg{width:15px;height:15px}
+</style>
+<link rel="stylesheet" href="tweaks.css">
+</head>
+<body>
+<div class="phone" data-dc-id="phone-scan">
+  <!-- preview kamera FULL SCREEN -->
+  <div class="preview" data-dc-id="camera-preview">
+    <div class="receipt" aria-hidden="true">
+      <div class="rhead"><div class="n">INDOMARET</div><div class="a num">Jl. Sudirman No. 88 · Jakarta</div></div>
+      <div class="rl"></div>
+      <div class="ritem num"><span>Susu UHT 1L</span><span>18.500</span></div>
+      <div class="ritem num"><span>Mie Instan x5</span><span>17.500</span></div>
+      <div class="ritem num"><span>Kopi Sachet</span><span>12.000</span></div>
+      <div class="ritem num"><span>Telur 10 butir</span><span>24.000</span></div>
+      <div class="ritem num"><span>Sabun Mandi</span><span>9.500</span></div>
+      <div class="rl"></div>
+      <div class="rtotal num"><span>TOTAL</span><span>81.500</span></div>
+      <div class="rfoot num">21/12/2026 · 14:02 · TERIMA KASIH</div>
+    </div>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="hint" data-dc-id="scan-hint">Memindai… tahan posisi struk di dalam bingkai</div>
+  </div>
+
+  <div class="statusbar" data-dc-id="statusbar"><span>09:41</span><span class="dots"><span style="width:16px;height:4px"></span><span style="width:16px;height:6px"></span><span style="width:16px;height:8px"></span></span></div>
+
+  <header class="topbar" data-dc-id="appbar">
+    <button class="iconbtn" data-dc-id="close-btn" aria-label="Kembali"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
+    <div class="t"><h1>Scan Struk</h1><p>100% offline · di perangkatmu</p></div>
+    <button class="iconbtn" data-dc-id="gallery-btn" aria-label="Pilih dari galeri"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L6 21"/></svg></button>
+  </header>
+
+  <div class="bottomctl" data-dc-id="scan-controls">
+    <div class="segrow" role="group" aria-label="Mode pemindaian">
+      <button class="seg on" data-mode="enhanced"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Enhanced</button>
+      <button class="seg" data-mode="original">Original</button>
+      <button class="seg" data-mode="qris"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>QRIS</button>
+    </div>
+    <div class="capture">
+      <button class="mini" data-dc-id="flash-btn" aria-label="Senter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 2h6l1 7H8z"/><path d="M10 9v11a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V9"/><path d="M12 13v.01"/></svg></button>
+      <button class="shutter" data-dc-id="shutter-btn" aria-label="Ambil foto"><i></i></button>
+      <button class="mini" data-dc-id="rotate-btn" aria-label="Putar"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></button>
+    </div>
+    <p class="caplabel">Ketuk tombol shutter untuk memotret. Tanpa izin kamera, jalur galeri tetap berfungsi penuh.</p>
+  </div>
+
+  <!-- draf OCR: tersembunyi sampai scan berhasil -->
+  <div class="scrim" id="scrim"></div>
+  <section class="draft" data-dc-id="ocr-draft" id="ocrDraft" aria-hidden="true">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="hd"><div class="t">Draf hasil scan</div><span class="s">Wajib dikoreksi</span></div>
+    <div class="frow"><span class="k">Merchant</span><span class="v">INDOMARET<small>Jl. Sudirman No. 88</small></span></div>
+    <div class="frow"><span class="k">Tanggal</span><span class="v num">21 Des 2026 · 14.02</span></div>
+    <div class="frow"><span class="k">Total bayar</span><span class="v num" style="font-size:15px">Rp81.500</span></div>
+    <div class="frow"><span class="k">Kantong</span><span class="v">DANA</span></div>
+    <div class="frow"><span class="k">Kategori</span><span class="v">Belanja Rumah Tangga</span></div>
+    <p class="note">Foto struk dibuang setelah transaksi disimpan. Bila hasil tidak terbaca, teks mentah tetap bisa diedit — aplikasi tidak pernah menebak total.</p>
+    <div class="actions">
+      <button class="btn-ghost" data-dc-id="rescan-btn" id="rescanBtn">Ambil Ulang</button>
+      <button class="btn-primary" data-dc-id="save-scan-btn">Simpan Transaksi</button>
+    </div>
+  </section>
+
+  <!-- Mode foto: bottom nav disembunyikan, layar penuh untuk kamera.
+       Nav di bawah dipertahankan (hidden) agar komentar canvas tetap menempel;
+       tampil lagi bila kembali ke layar utama. -->
+  <nav class="bottomnav" data-dc-id="bottom-nav" hidden aria-hidden="true" style="display:none">
+    <button class="tab" tabindex="-1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/></svg>Beranda</button>
+    <button class="tab" tabindex="-1"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>Kantong</button>
+    <div class="fabslot"><button class="fab" data-dc-id="fab" tabindex="-1" aria-label="Catat"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <button class="tab" tabindex="-1"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1-1-1z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Jurnal</button>
+    <button class="tab" tabindex="-1"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>Profil</button>
+  </nav>
+</div>
+<script>
+  document.querySelectorAll('.seg').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.seg').forEach(function(b){b.classList.remove('on')});
+      btn.classList.add('on');
+    });
+  });
+  var draft=document.getElementById('ocrDraft'), scrim=document.getElementById('scrim');
+  function showDraft(){ draft.classList.add('show'); scrim.classList.add('show'); draft.setAttribute('aria-hidden','false'); }
+  function hideDraft(){ draft.classList.remove('show'); scrim.classList.remove('show'); draft.setAttribute('aria-hidden','true'); }
+  document.querySelector('[data-dc-id="shutter-btn"]').addEventListener('click', showDraft);
+  document.getElementById('rescanBtn').addEventListener('click', hideDraft);
+  scrim.addEventListener('click', hideDraft);
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NgeBudget — Profil Bahasa</title>
+<style>
+  :root{
+    --accent:#34D399;
+    --accent-dark:#0B3D2E;
+    --bg:#07080A;
+    --card:rgba(22,23,28,.78);
+    --card-solid:#12151A;
+    --ink:#F2F5F8;
+    --muted:#A1A7B3;
+    --faint:#787F8D;
+    --line:rgba(255,255,255,.09);
+    --track:rgba(255,255,255,.09);
+    --warn:#E5A93C;
+    --danger:#F87171;
+    --card-radius:20px;
+    --card-gap:14px;
+    --sheen:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 40%,transparent 66%),radial-gradient(130% 90% at 16% 0%,rgba(255,255,255,.06),transparent 58%);
+    --card-shadow:0 2px 6px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none}
+  *::-webkit-scrollbar{display:none;width:0;height:0}
+  html,body{height:100%;overflow-x:hidden;max-width:100%}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .phone{position:relative;width:390px;max-width:100vw;height:844px;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+  /* ------- liquid glass background : highlight ------- */
+  .stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .stage .hl{position:absolute;border-radius:50%}
+  .stage .hl.a{width:340px;height:340px;left:-120px;top:-140px;background:radial-gradient(circle,rgba(52,211,153,.20),transparent 65%)}
+  .stage .hl.b{width:300px;height:300px;right:-110px;top:200px;background:radial-gradient(circle,rgba(147,180,255,.13),transparent 65%)}
+  .stage .hl.c{width:320px;height:320px;left:-90px;bottom:-130px;background:radial-gradient(circle,rgba(251,191,36,.10),transparent 65%)}
+  .stage .hl.d{width:150px;height:150px;right:40px;bottom:120px;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%)}
+  .num{font-variant-numeric:tabular-nums}
+  .ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .statusbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 24px 4px;font-size:13px;font-weight:600}
+  .statusbar .dots{display:flex;gap:5px;align-items:center}
+  .statusbar .dots span{display:block;background:var(--ink);border-radius:2px}
+  .appbar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 20px 14px}
+  .appbar .t{flex:1}.appbar .t h1{font-size:20px;font-weight:800;letter-spacing:-.4px}.appbar .t p{font-size:12px;color:var(--muted);margin-top:1px}
+  .iconbtn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex:none;cursor:pointer;color:var(--ink);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+  .iconbtn svg{width:19px;height:19px}
+  .content{position:relative;z-index:2;flex:1;min-width:0;overflow-x:hidden;overflow-y:auto;padding:2px 20px 106px;scrollbar-width:none}
+  .content::-webkit-scrollbar{display:none}
+  .card{background-color:var(--card);background-image:var(--sheen);border:1px solid var(--line);border-radius:var(--card-radius);box-shadow:var(--card-shadow);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);padding:18px}
+  .secttl{font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .secttl-row{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 12px}
+  .secttl-row .link{font-size:13px;font-weight:500;color:var(--muted)}
+  /* profile hero */
+  .phero{display:flex;align-items:center;gap:14px;margin-top:2px}
+  .avatar{width:58px;height:58px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#06281C;background:linear-gradient(160deg,var(--accent),#2BD98F);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .phero .nm{font-size:17px;font-weight:800;letter-spacing:-.3px}
+  .phero .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .localpill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:4px 10px;margin-top:8px}
+  .localpill svg{width:12px;height:12px}
+  /* settings rows */
+  .srow{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .srow:last-child{border-bottom:none;padding-bottom:2px}
+  .card>.srow:first-child{padding-top:0}
+  .card>.srow:last-child{padding-bottom:0}
+  .srow .appic{width:40px;height:40px;border-radius:12px;background-color:var(--card);background-image:var(--sheen);border:1px solid var(--line);box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+  .srow .appic svg{width:19px;height:19px}
+  .srow .t{flex:1;min-width:0}.srow .t1{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .t2{font-size:12px;color:var(--muted);margin-top:1px}
+  .srow .chev{color:var(--faint);font-size:18px;flex:none}
+  .srow .val{font-size:13px;font-weight:700;color:var(--accent);flex:none}
+  /* toggle */
+  .tgl{width:48px;height:28px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);position:relative;flex:none;cursor:pointer;padding:0}
+  .tgl i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#8A919C;transition:left .18s ease,background .18s ease}
+  .tgl.on{background:var(--accent);border-color:transparent}
+  .tgl.on i{left:23px;background:#06281C}
+  /* backup card */
+  .bk{display:flex;align-items:center;gap:13px}
+  .bk .appic{width:46px;height:46px;border-radius:14px;background-color:var(--card);background-image:var(--sheen);border:1px solid var(--line);box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+  .bk .appic svg{width:22px;height:22px}
+  .bk .t{flex:1}.bk .t1{font-size:14.5px;font-weight:700}.bk .t2{font-size:12px;color:var(--muted);margin-top:1px;line-height:1.45}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line);color:var(--muted)}
+  .pill.warn{color:var(--warn);border-color:rgba(229,169,60,.35)}
+  /* nav */
+  .bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:20;background:rgba(12,13,16,.72);border-top:1px solid var(--line);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);display:flex;align-items:flex-end;padding:10px 14px 18px}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--faint);background:none;border:none;cursor:pointer;font-family:inherit}
+  .tab svg{width:22px;height:22px}
+  .tab.on{color:var(--ink)}
+  .fabslot{flex:1;display:flex;justify-content:center}
+  .fab{display:flex;align-items:center;justify-content:center;padding:0;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#06281C;border:1px solid rgba(255,255,255,.25);font-size:27px;font-weight:400;line-height:1;cursor:pointer;margin-top:-24px;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+  .fab svg{width:26px;height:26px}
+
+  /* tombol baris profil berfungsi (tap area) */
+  button.srow{width:100%;background:none;border:none;border-bottom:1px solid var(--line);font-family:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  button.srow:last-child{border-bottom:none}
+  .card>button.srow:first-child{padding-top:0}
+  .card>button.srow:last-child{padding-bottom:0}
+  .srow .chev{line-height:1}
+  /* modal / bottom sheet profil */
+  .scrim{position:absolute;inset:0;z-index:40;background:rgba(3,4,6,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+  .scrim.show{opacity:1;visibility:visible}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:linear-gradient(180deg,#14161C,#0E1014);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:14px 20px 28px;transform:translateY(102%);transition:transform .28s ease;max-height:82%;overflow-y:auto;box-shadow:0 -18px 48px rgba(0,0,0,.55)}
+  .sheet.show{transform:translateY(0)}
+  .grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 14px}
+  .sheet h2{font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+  .sheet .sd{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+  .sheet .card{padding:2px 16px;margin-top:16px}
+  .sheet .srow{padding:12px 0}
+  .opt{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .opt:last-child{border-bottom:none}
+  .opt .t{flex:1;min-width:0}.opt .t1{font-size:13.5px;font-weight:700}.opt .t2{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+  .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--track);flex:none;display:flex;align-items:center;justify-content:center}
+  .opt.sel .radio{border-color:var(--accent)}
+  .opt.sel .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent)}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+  .field input:focus,.field select:focus{border-color:rgba(52,211,153,.5)}
+  .field select option{background:#15171D;color:var(--ink)}
+  .sheetbtns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .btn-pri{border:none;background:var(--accent);color:#06281C;font-family:inherit;font-size:14px;font-weight:800;border-radius:14px;padding:14px;cursor:pointer}
+  .btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;border-radius:14px;padding:13px;cursor:pointer}
+  .btn-danger{border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.10);color:var(--danger);font-family:inherit;font-size:14px;font-weight:700;border-radius:14px;padding:13px;cursor:pointer}
+  .warnbox{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(229,169,60,.08);border:1px solid rgba(229,169,60,.30);font-size:12.5px;line-height:1.55;color:var(--ink)}
+  .warnbox svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:1px}
+</style>
+<link rel="stylesheet" href="tweaks.css">
+</head>
+<body>
+<div class="phone" data-dc-id="phone-profil">
+  <div class="stage" data-dc-id="stage-bg" aria-hidden="true">
+    <div class="hl a"></div><div class="hl b"></div><div class="hl c"></div><div class="hl d"></div>
+  </div>
+
+  <div class="statusbar" data-dc-id="statusbar"><span>09:41</span><span class="dots"><span style="width:16px;height:4px"></span><span style="width:16px;height:8px"></span></span></div>
+
+  <header class="appbar" data-dc-id="appbar">
+    <div class="t"><h1>Profil</h1><p>Keamanan &amp; pengaturan</p></div>
+    <button class="iconbtn" data-dc-id="settings-btn" aria-label="Pengaturan"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button>
+  </header>
+
+  <main class="content">
+    <section class="card phero" data-dc-id="profile-hero">
+      <div class="avatar" aria-hidden="true">RP</div>
+      <div style="flex:1;min-width:0">
+        <div class="nm">Rizky Pratama</div>
+        <div class="sub">Profil personal di perangkat ini</div>
+        <span class="localpill"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local-only · tanpa akun</span>
+      </div>
+    </section>
+
+    <div class="secttl-row" data-dc-id="backup-head"><div class="secttl">Backup</div><div class="link num">Terakhir 18 Des</div></div>
+    <section class="card" data-dc-id="backup-card">
+      <div class="bk">
+        <span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v10"/><path d="m7.5 8.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        <div class="t"><div class="t1">Backup terenkripsi</div><div class="t2">1 file (.ngebudget) · kata sandi milikmu sendiri</div></div>
+        <span class="pill warn">3 hari lagi</span>
+      </div>
+      <button class="srow" type="button" data-open-sheet="backup" data-dc-id="btn-backup-now"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v10"/><path d="m7.5 8.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><div class="t"><div class="t1">Buat backup sekarang</div><div class="t2">Simpan ke folder pilihanmu (SAF)</div></div><span class="chev">›</span></button>
+      <button class="srow" type="button" data-open-sheet="restore" data-dc-id="btn-restore"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="m7.5 15.5 4.5-4.5 4.5 4.5"/><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/></svg></span><div class="t"><div class="t1">Pulihkan dari backup</div><div class="t2">Satu-satunya jalur restore</div></div><span class="chev">›</span></button>
+      <button class="srow" type="button" data-open-sheet="export" data-dc-id="btn-export-csv"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div class="t"><div class="t1">Export CSV</div><div class="t2">Hanya export — untuk spreadsheet/arsip</div></div><span class="chev">›</span></button>
+    </section>
+
+    <div class="secttl-row" data-dc-id="security-head"><div class="secttl">Keamanan</div></div>
+    <section class="card" data-dc-id="security-card">
+      <button class="srow" type="button" data-open-sheet="pin" data-dc-id="btn-pin"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div class="t"><div class="t1">PIN aplikasi</div><div class="t2">Database SQLCipher terenkripsi</div></div><span class="val">Aktif</span></button>
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></span><div class="t"><div class="t1">App Lock</div><div class="t2">Kunci segera saat pindah aplikasi</div></div><button class="tgl on" data-dc-id="tgl-applock" aria-label="App Lock aktif"><i></i></button></div>
+      <button class="srow" type="button" data-open-sheet="biometric" data-dc-id="btn-biometric"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3z"/><path d="M5 21c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg></span><div class="t"><div class="t1">Biometric device</div><div class="t2">Sidik jari / wajah untuk buka &amp; reset PIN</div></div><span class="val">Aktif</span></button>
+    </section>
+
+    <div class="secttl-row" data-dc-id="settings-head"><div class="secttl">Pengaturan</div></div>
+    <section class="card" data-dc-id="settings-card">
+      <button class="srow" type="button" data-open-sheet="language" data-dc-id="btn-language"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span><div class="t"><div class="t1">Bahasa</div><div class="t2">Bahasa Indonesia · default ikut sistem</div></div><span class="chev">›</span></button>
+      <button class="srow" type="button" data-open-sheet="currency" data-dc-id="btn-currency"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 1 0 9 9"/><path d="M12 21a9 9 0 1 1 9-9"/><path d="M21 3v6h-6"/></svg></span><div class="t"><div class="t1">Mata uang dasar</div><div class="t2">Net Worth &amp; total laporan</div></div><span class="val num">IDR</span></button>
+      <button class="srow" type="button" data-open-sheet="notif" data-dc-id="btn-notif"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><div class="t"><div class="t1">Notifikasi</div><div class="t2">Jatuh tempo · budget 75/90/100% · backup</div></div><span class="chev">›</span></button>
+    </section>
+
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin:16px 4px 0">Satu profil personal per instalasi. PIN aplikasi dan kata sandi file backup adalah dua rahasia berbeda — buat backup pertamamu segera setelah onboarding.</p>
+  </main>
+
+  <nav class="bottomnav" data-dc-id="bottom-nav">
+    <button class="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/></svg>Beranda</button>
+    <button class="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>Kantong</button>
+    <div class="fabslot"><button class="fab" data-dc-id="fab" aria-label="Catat"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <button class="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1-1-1z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Jurnal</button>
+    <button class="tab on"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>Profil</button>
+  </nav>
+
+  <!-- ===== modal / bottom sheet Profil ===== -->
+  <div class="scrim show" id="profilScrim" aria-hidden="false"></div>
+
+  <div class="sheet" id="sheet-backup" data-dc-id="sheet-backup" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Buat backup sekarang</h2>
+    <p class="sd">Simpan satu file <b class="num">(.ngebudget)</b> berisi seluruh data terenkripsi. Kata sandi hanya milikmu — tidak ada pintu belakang untuk memulihkannya.</p>
+    <div class="field"><label for="bkPass">Kata sandi file (baru)</label><input id="bkPass" type="password" placeholder="Min. 8 karakter" autocomplete="off"></div>
+    <div class="field"><label for="bkPass2">Ulangi kata sandi</label><input id="bkPass2" type="password" placeholder="Ketik ulang kata sandi yang sama" autocomplete="off"></div>
+    <div class="warnbox"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><div>Lupa kata sandi = file tidak bisa dipulihkan <b>selamanya</b>. PIN aplikasi dan kata sandi ini adalah dua rahasia berbeda.</div></div>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-backup-save">Simpan ke folder (SAF) · 19 Des 2026</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-restore" data-dc-id="sheet-restore" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Pulihkan dari backup</h2>
+    <p class="sd">Jalur restore satu-satunya. Seluruh data saat ini di perangkat akan <b>diganti</b> oleh isi file backup.</p>
+    <section class="card" data-dc-id="sheet-restore-file" style="padding:4px 16px">
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div class="t"><div class="t1 num">ngebudget-2026-12-18.ngebudget</div><div class="t2 num">18 Des 2026 · 1,4 MB · terenkripsi</div></div><span class="chev">›</span></div>
+    </section>
+    <div class="field"><label for="rsPass">Kata sandi file</label><input id="rsPass" type="password" placeholder="Kata sandi saat backup dibuat" autocomplete="off"></div>
+    <div class="sheetbtns">
+      <button class="btn-danger" type="button" data-dc-id="sheet-restore-confirm">Pilih file &amp; pulihkan</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-export" data-dc-id="sheet-export" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Export CSV</h2>
+    <p class="sd">Export hanya-baca untuk dibuka di spreadsheet atau diarsipkan. File backup (.ngebudget) tetap satu-satunya jalur restore.</p>
+    <section class="card" data-dc-id="sheet-export-scope" style="padding:4px 16px">
+      <div class="opt sel" data-opt><span class="radio"></span><div class="t"><div class="t1">Semua transaksi &amp; hutang</div><div class="t2">Seluruh riwayat, 2026 · tanpa nomor akun</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1">Bulan ini saja — Desember 2026</div><div class="t2">137 transaksi · untuk laporan</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1">Satu Kantong</div><div class="t2">Pilih Kantong penerima export</div></div></div>
+    </section>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-export-do">Unduh CSV</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-pin" data-dc-id="sheet-pin" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Ganti PIN aplikasi</h2>
+    <p class="sd">PIN mengenkripsi database SQLCipher di perangkat ini. Kata sandi file backup tidak berubah.</p>
+    <div class="field"><label for="pinOld">PIN lama (6 digit)</label><input id="pinOld" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off"></div>
+    <div class="field"><label for="pinNew">PIN baru (6 digit)</label><input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off"></div>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-pin-save">Simpan PIN baru</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-biometric" data-dc-id="sheet-biometric" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Biometric device</h2>
+    <p class="sd">Sidik jari / wajah untuk membuka aplikasi dan — bila lupa — me-reset PIN. PIN lama tetap dibutuhkan untuk ganti PIN.</p>
+    <section class="card" data-dc-id="sheet-biometric-list" style="padding:4px 16px">
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3z"/><path d="M5 21c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg></span><div class="t"><div class="t1">Sidik jari perangkat</div><div class="t2">Terdaftar · Pixel 8</div></div><span class="val">Aktif</span></div>
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></span><div class="t"><div class="t1">Face unlock</div><div class="t2">Tidak terdaftar di perangkat ini</div></div><span class="val" style="color:var(--faint)">—</span></div>
+    </section>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-biometric-save">Selesai</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Tutup</button>
+    </div>
+  </div>
+
+  <div class="sheet show" id="sheet-language" data-dc-id="sheet-language" aria-hidden="false">
+    <div class="grab"></div>
+    <h2>Bahasa</h2>
+    <p class="sd">Default mengikuti bahasa sistem. Pilihan mengunci bahasa antarmuka di perangkat ini.</p>
+    <section class="card" data-dc-id="sheet-language-list" style="padding:4px 16px">
+      <div class="opt sel" data-opt><span class="radio"></span><div class="t"><div class="t1">Ikuti sistem</div><div class="t2">Saat ini: Bahasa Indonesia</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1">Bahasa Indonesia</div><div class="t2">ID · default v1</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1">English</div><div class="t2">EN · sejak v1 (bilingual)</div></div></div>
+    </section>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-language-save">Simpan bahasa</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-currency" data-dc-id="sheet-currency" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Mata uang dasar</h2>
+    <p class="sd">Dipakai untuk Net Worth dan total laporan. Kurs ECB di-cache di perangkat; snapshot lama tidak berubah.</p>
+    <section class="card" data-dc-id="sheet-currency-list" style="padding:4px 16px">
+      <div class="opt sel" data-opt><span class="radio"></span><div class="t"><div class="t1 num">IDR — Rupiah</div><div class="t2">Mata uang dasar saat ini</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1 num">USD — Dolar AS</div><div class="t2">Konversi via kurs ECB cache</div></div></div>
+      <div class="opt" data-opt><span class="radio"></span><div class="t"><div class="t1 num">SGD — Dolar Singapura</div><div class="t2">Konversi via kurs ECB cache</div></div></div>
+    </section>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-currency-save">Simpan mata uang</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Batal</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-notif" data-dc-id="sheet-notif" aria-hidden="true">
+    <div class="grab"></div>
+    <h2>Notifikasi lokal</h2>
+    <p class="sd">Semua offline. Pengingat jatuh tempo H-3, H-1, dan hari-H; overdue berulang sampai lunas.</p>
+    <section class="card" data-dc-id="sheet-notif-list" style="padding:4px 16px">
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg></span><div class="t"><div class="t1">Jatuh tempo hutang &amp; tagihan</div><div class="t2">H-3 · H-1 · hari-H</div></div><button class="tgl on" type="button" data-dc-id="tgl-notif-due" aria-label="Pengingat jatuh tempo aktif"><i></i></button></div>
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0"/><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><div class="t"><div class="t1">Budget 75 / 90 / 100%</div><div class="t2">Alert per kategori</div></div><button class="tgl on" type="button" data-dc-id="tgl-notif-budget" aria-label="Alert budget aktif"><i></i></button></div>
+      <div class="srow"><span class="appic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v10"/><path d="m7.5 8.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><div class="t"><div class="t1">Pengingat backup</div><div class="t2">Bila &gt; 30 hari belum backup</div></div><button class="tgl" type="button" data-dc-id="tgl-notif-backup" aria-label="Pengingat backup nonaktif"><i></i></button></div>
+    </section>
+    <div class="sheetbtns">
+      <button class="btn-pri" type="button" data-dc-id="sheet-notif-save">Selesai</button>
+      <button class="btn-ghost" type="button" data-close-sheet>Tutup</button>
+    </div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.tgl').forEach(function(t){
+    t.addEventListener('click',function(){
+      t.classList.toggle('on');
+      t.setAttribute('aria-label', t.classList.contains('on') ? 'Aktif' : 'Nonaktif');
+    });
+  });
+  var scrim = document.getElementById('profilScrim');
+  function closeSheets(){
+    document.querySelectorAll('.sheet').forEach(function(s){
+      s.classList.remove('show'); s.setAttribute('aria-hidden','true');
+    });
+    if(scrim){ scrim.classList.remove('show'); scrim.setAttribute('aria-hidden','true'); }
+  }
+  function openSheet(name){
+    closeSheets();
+    var sh = document.getElementById('sheet-' + name);
+    if(!sh) return;
+    sh.classList.add('show'); sh.setAttribute('aria-hidden','false');
+    if(scrim){ scrim.classList.add('show'); scrim.setAttribute('aria-hidden','false'); }
+  }
+  document.querySelectorAll('[data-open-sheet]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openSheet(btn.getAttribute('data-open-sheet')); });
+  });
+  document.querySelectorAll('[data-close-sheet]').forEach(function(btn){
+    btn.addEventListener('click', closeSheets);
+  });
+  if(scrim){ scrim.addEventListener('click', closeSheets); }
+  document.querySelectorAll('.sheet').forEach(function(sh){
+    sh.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        sh.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+        opt.classList.add('sel');
+      });
+    });
+  });
+</script>
+</body>
+</html>

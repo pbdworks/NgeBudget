@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "title": "NgeBudget — Beranda, Kantong, Jurnal, Profil & Scan Struk",
+  "kind": "prototype",
+  "description": "Layar utama NgeBudget dengan gaya liquid glass di atas latar gelap ber-highlight: Beranda (Net Worth, Masuk/Keluar, quick access, pengeluaran, budget, tagihan), Tagihan (PLN, internet, langganan aplikasi & tagihan berulang lain, dengan tombol Tambah Tagihan), Kantong dalam dua artboard varian (tab Aset dengan Goals virtual, tab Hutang sebagai halaman penuh), Jurnal dalam dua artboard varian (daftar bulan dengan kartu mutasi dan tombol Detail, serta halaman Detail mutasi bulan terbuka penuh), Profil dalam sebelas artboard varian (daftar utama, delapan modal bottom-sheet terbuka penuh: buat backup, pulihkan backup, export CSV, ganti PIN, biometric, bahasa, mata uang dasar, dan notifikasi lokal — keamanan SQLCipher/PIN dan backup terenkripsi — plus halaman Notifikasi pusat pengingat dan modal Notifikasi sebagai preview), dan Scan Struk dalam empat artboard varian (kamera utama dengan draf bottom-sheet setelah scan, saat scan berlangsung, struk terdeteksi dengan draf OCR terbuka, serta QRIS langsung dari galeri tanpa kamera). Bottom nav: Beranda · Kantong · + · Jurnal · Profil. Contoh data memakai skenario PRD yang sama di semua layar.",
+  "artboards": [
+    {
+      "id": "beranda",
+      "title": "Beranda",
+      "file": "beranda.html",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "tagihan",
+      "title": "Tagihan — PLN & langganan",
+      "file": "tagihan.html",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "kantong",
+      "title": "Kantong — aset, hutang & goals",
+      "file": "kantong.html",
+      "width": 390,
+      "height": 844,
+      "group": "kantong"
+    },
+    {
+      "id": "kantong-hutang",
+      "title": "Kantong — Hutang",
+      "file": "kantong-hutang.html",
+      "width": 390,
+      "height": 844,
+      "group": "kantong"
+    },
+    {
+      "id": "jurnal",
+      "title": "Jurnal — 1 entri per hari",
+      "file": "jurnal.html",
+      "width": 390,
+      "height": 844,
+      "group": "jurnal"
+    },
+    {
+      "id": "jurnal-detail",
+      "title": "Jurnal — Detail mutasi",
+      "file": "jurnal-detail.html",
+      "width": 390,
+      "height": 844,
+      "group": "jurnal"
+    },
+    {
+      "id": "profil",
+      "title": "Profil — keamanan & pengaturan",
+      "file": "profil.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-backup",
+      "title": "Profil — Buat backup",
+      "file": "profil-backup.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-restore",
+      "title": "Profil — Pulihkan backup",
+      "file": "profil-restore.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-export",
+      "title": "Profil — Export CSV",
+      "file": "profil-export.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-pin",
+      "title": "Profil — Ganti PIN",
+      "file": "profil-pin.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-biometric",
+      "title": "Profil — Biometric device",
+      "file": "profil-biometric.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-language",
+      "title": "Profil — Bahasa",
+      "file": "profil-language.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-currency",
+      "title": "Profil — Mata uang dasar",
+      "file": "profil-currency.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-notif",
+      "title": "Profil — Notifikasi lokal",
+      "file": "profil-notif.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-notifikasi",
+      "title": "Profil — Notifikasi (halaman)",
+      "file": "profil-notifikasi.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "profil-notifikasi-sheet",
+      "title": "Profil — Notifikasi (modal)",
+      "file": "profil-notifikasi-sheet.html",
+      "width": 390,
+      "height": 844,
+      "group": "profil"
+    },
+    {
+      "id": "scan-struk",
+      "title": "Scan Struk — kamera offline",
+      "file": "scan-struk.html",
+      "width": 390,
+      "height": 844,
+      "group": "scan"
+    },
+    {
+      "id": "scan-struk-scan",
+      "title": "Scan Struk — Saat scan",
+      "file": "scan-struk-scan.html",
+      "width": 390,
+      "height": 844,
+      "group": "scan"
+    },
+    {
+      "id": "scan-struk-terdeteksi",
+      "title": "Scan Struk — Terdeteksi",
+      "file": "scan-struk-terdeteksi.html",
+      "width": 390,
+      "height": 844,
+      "group": "scan"
+    },
+    {
+      "id": "scan-qris",
+      "title": "Scan Struk — QRIS dari galeri",
+      "file": "scan-qris.html",
+      "width": 390,
+      "height": 844,
+      "group": "scan"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "accent",
+      "label": "Accent",
+      "var": "--accent",
+      "type": "color",
+      "default": "#0FA968"
+    },
+    {
+      "id": "accent-dark",
+      "label": "Accent dark (Net Worth)",
+      "var": "--accent-dark",
+      "type": "color",
+      "default": "#0B3D2E"
+    },
+    {
+      "id": "card-radius",
+      "label": "Card radius",
+      "var": "--card-radius",
+      "type": "range",
+      "min": 8,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "id": "card-gap",
+      "label": "Card gap",
+      "var": "--card-gap",
+      "type": "range",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    }
+  ]
+}
